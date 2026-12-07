@@ -1629,6 +1629,24 @@ footer {
   animation: kl-fall var(--d) linear var(--w) infinite,
              kl-sway calc(var(--d) / 3.2) ease-in-out var(--w) infinite alternate;
 }
+/* 冬の陽だまり：ライトモードだけ。左上から差す暖かい光がゆっくり息づく */
+.kl-sun {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 214, 150, .34), rgba(255, 228, 185, .12) 45%, transparent 70%),
+    linear-gradient(118deg, transparent 18%, rgba(255, 236, 200, .22) 30%, transparent 44%,
+                    transparent 52%, rgba(255, 236, 200, .14) 60%, transparent 70%);
+  animation: kl-bask 9s ease-in-out infinite alternate;
+}
+:root[data-theme="dark"] .kl-sun { display: none; }
+@keyframes kl-bask {
+  from { opacity: .55; }
+  to   { opacity: 1; }
+}
+
 /* スマホはバナーも小さいので、粒を少し大きく */
 @media (max-width: 560px) {
   .kl-snow i {
