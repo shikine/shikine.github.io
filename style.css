@@ -1639,9 +1639,6 @@ footer {
   from { transform: translateX(calc(var(--sw) * -1)) rotate(-20deg); }
   to   { transform: translateX(var(--sw)) rotate(20deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root[data-theme="dark"] .kl-snow { display: none; }
-}
 @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
   :root[data-theme="dark"] .kl-card { background: linear-gradient(135deg, rgba(36,49,56,.94), rgba(27,41,48,.90)); }
 }
