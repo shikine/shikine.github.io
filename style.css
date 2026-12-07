@@ -1606,6 +1606,42 @@ footer {
 :root[data-theme="dark"] .kl-btn { color: #17282d; }
 :root[data-theme="dark"] .kl-err { color: #ffb4ad; }
 :root[data-theme="dark"] :is(.kl-btn, .kl-close):focus-visible { outline-color: var(--kl-gold); }
+/* 雪：ダークモードだけ、ほんの少し。文字の後ろをひらひら落ちる */
+.kl-card { isolation: isolate; }
+.kl-snow { display: none; }
+:root[data-theme="dark"] .kl-snow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.kl-snow i {
+  position: absolute;
+  top: -8px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(236, 246, 248, .55);
+  box-shadow: 0 0 3px rgba(236, 246, 248, .35);
+  animation: kl-fall var(--d) linear var(--w) infinite,
+             kl-sway calc(var(--d) / 3.2) ease-in-out var(--w) infinite alternate;
+}
+@keyframes kl-fall {
+  0%   { top: -8px;  opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: .8; }
+  100% { top: 100%;  opacity: 0; }
+}
+@keyframes kl-sway {
+  from { transform: translateX(calc(var(--sw) * -1)) rotate(-20deg); }
+  to   { transform: translateX(var(--sw)) rotate(20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] .kl-snow { display: none; }
+}
 @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
   :root[data-theme="dark"] .kl-card { background: linear-gradient(135deg, rgba(36,49,56,.94), rgba(27,41,48,.90)); }
 }
