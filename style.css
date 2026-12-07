@@ -1629,6 +1629,13 @@ footer {
   animation: kl-fall var(--d) linear var(--w) infinite,
              kl-sway calc(var(--d) / 3.2) ease-in-out var(--w) infinite alternate;
 }
+/* スマホはバナーも小さいので、粒を少し大きく */
+@media (max-width: 560px) {
+  .kl-snow i {
+    width: calc(var(--s) * 1.5);
+    height: calc(var(--s) * 1.5);
+  }
+}
 @keyframes kl-fall {
   0%   { top: -8px;  opacity: 0; }
   12%  { opacity: 1; }
